@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>人数入力</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#ddd;
+}
+.app{
+  width:520px;
+  margin:0 auto;
+  background:#fff;
+  min-height:100vh;
+}
+.center{ text-align:center; }
+
+.counter{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:28px 0;
+  justify-content:center;
+}
+
+.btn{
+  width:34px;
+  height:34px;
+  line-height:34px;
+  border:1px solid #333;
+  text-align:center;
+  cursor:pointer;
+}
+
+.value{
+  width:48px;
+  height:34px;
+  line-height:34px;
+  border:1px solid #333;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div style="padding:20px;">
+
+  <div style="margin-top:50px;">
+    <hr>
+    <div class="center">みどり亭へようこそ</div>
+    <hr>
+
+    <div class="center" style="margin-bottom:40px;">
+      人数を入力してください
+    </div>
+
+    <div class="counter">
+      大人
+      <div class="btn" onclick="changePeople('adult',-1)">−</div>
+      <div class="value" id="adult">0</div>
+      <div class="btn" onclick="changePeople('adult',1)">＋</div>
+    </div>
+
+    <div class="counter">
+      子供
+      <div class="btn" onclick="changePeople('child',-1)">−</div>
+      <div class="value" id="child">0</div>
+      <div class="btn" onclick="changePeople('child',1)">＋</div>
+    </div>
+
+    <hr>
+    <div class="center">
+      <button style="font-size:18px;" onclick="goMenu()">確定する</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ✅ JSをHTML内に埋め込む -->
+<script>
+function changePeople(id, diff){
+  const adult = document.getElementById("adult");
+  const child = document.getElementById("child");
+  const el = document.getElementById(id);
+
+  let adultNum = Number(adult.textContent);
+  let childNum = Number(child.textContent);
+  let current = Number(el.textContent);
+
+  let total = adultNum + childNum;
+
+  // 減らす場合
+  if(diff < 0){
+    el.textContent = Math.max(0, current + diff);
+    return;
+  }
+
+  // 増やす場合（合計15人まで）
+  if(total >= 15){
+    alert("人数は合計15人までです");
+    return;
+  }
+
+  el.textContent = current + diff;
+}
+
+function goMenu(){
+  const adult = document.getElementById("adult");
+  const child = document.getElementById("child");
+
+  if(Number(adult.textContent) + Number(child.textContent) === 0){
+    alert("人数を入力してください");
+    return;
+  }
+
+  // 次のページへ
+  window.location.href = "menu.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注文履歴</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#ddd;
+}
+
+.app{
+  width:520px;
+  margin:0 auto;
+  background:#fff;
+  min-height:100vh;
+}
+
+.menu-header{
+  text-align:center;
+  font-size:32px;
+  font-weight:bold;
+  padding:12px;
+  border-bottom:1px solid #999;
+}
+
+/* 履歴画面 */
+.history-title{
+  padding:14px;
+  font-size:38px;
+  font-weight:bold;
+  text-align:center;
+  border-bottom:1px solid #003366;
+}
+
+.history-list{
+  padding:30px 18px;
+  min-height:430px;
+  font-size:30px;
+  line-height:2;
+}
+
+.history-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.history-total{
+  display:flex;
+  justify-content:space-between;
+  padding:18px 28px;
+  font-size:34px;
+  font-weight:bold;
+  border-top:1px solid #003366;
+}
+
+.history-back{
+  text-align:center;
+  margin-top:35px;
+}
+
+.history-back button{
+  font-size:28px;
+  padding:14px 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="history-title">注文履歴</div>
+
+<div id="historyList" class="history-list"></div>
+
+<div class="history-total">
+  <span>合計金額</span>
+  <span id="historyTotal">¥0</span>
+</div>
+
+<div class="history-back">
+  <button onclick="location.href='menu.html'">メニューへ戻る</button>
+</div>
+
+</div>
+
+<script>
+let orderHistory = JSON.parse(sessionStorage.getItem("history")) || [];
+
+function showHistory(){
+
+  let html = "";
+  let total = 0;
+
+  orderHistory.forEach(function(item){
+
+    let subtotal = item.qty * item.price;
+    total += subtotal;
+
+    html += `
+      <div class="history-row">
+        <span>${item.name}</span>
+        <span>${item.qty}点</span>
+        <span>¥${subtotal}</span>
+      </div>
+    `;
+  });
+
+  if(html===""){
+    html = "履歴はありません";
+  }
+
+  document.getElementById("historyList").innerHTML = html;
+  document.getElementById("historyTotal").textContent = "¥" + total;
+}
+
+showHistory();
+</script>
+
+</body>
+</html>
